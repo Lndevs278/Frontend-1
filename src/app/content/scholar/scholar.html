@@ -1,0 +1,43 @@
+<div class="d-flex justify-content-center align-items-center flex-column">
+    <section class="mb-5 mt-4">
+        <h2>Your Subjects</h2>
+        @if (isLoading) {
+            <p>Loading subjects...</p>
+        } @else {
+            <ul class="p-0">
+                @for (subject of subjects; track subject.subjectid) {
+                    <li class="card p-3 m-0">
+                        <div class="row">
+                            <h5 class="col">{{ subject.subjectname }}</h5>
+                            <i class="bi bi-trash col-auto text-danger" role="button"></i>
+                        </div>
+                        <p>{{ subject.description }}</p>
+                    </li>
+                } @empty {
+                    <p>No subjects available.</p>
+                }
+            </ul>
+        }
+    </section>
+    
+    <section>
+        <h2>Available Subjects</h2>
+        @if (isLoading) {
+            <p>Loading subjects...</p>
+        } @else {
+            <ul class="p-0">
+                @for (subject of subjects; track subject.subjectid) {
+                    <li class="card p-3">
+                        <div class="row">
+                            <h5 class="col">{{ subject.subjectname }}</h5>
+                            <i class="bi bi-plus-square text-success col-auto" role="button"></i>
+                        </div>
+                        <p>{{ subject.description }}</p>
+                    </li>
+                } @empty {
+                    <p>No subjects available.</p>
+                }
+            </ul>
+        }
+    </section>
+</div>

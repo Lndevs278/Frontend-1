@@ -1,0 +1,115 @@
+<div class="d-flex justify-content-center align-items-center h-100" style="background-color: #0acbf329">
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="p-4 rounded shadow-sm bg-white w-75" style="max-width: 500px; margin: auto;">
+        <h2 class="text-center fw-bold text-primary">Sign Up</h2>
+        <p class="mb-4 text-center text-primary">Enter your credentials to continue!</p>
+        <div class="mb-3">
+            <label for="email" class="form-label fw-semibold">Email address</label>
+            <input
+                type="email"
+                id="email"
+                formControlName="email"
+                class="form-control form-control-lg"
+                placeholder="name@example.com"
+                required
+                autocomplete="email"
+            />
+            <div *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.invalid" class="mt-1">
+                <small class="text-danger" *ngIf="signupForm.get('email')?.errors?.['required']">Email is required.</small>
+                <small class="text-danger" *ngIf="signupForm.get('email')?.errors?.['email']">Enter a valid email address.</small>
+            </div>
+        </div>
+        <div class="mb-3 position-relative">
+            <label for="password" class="form-label fw-semibold">Password</label>
+            <input
+                [type]="showPassword ? 'text' : 'password'"
+                id="password"
+                formControlName="password"
+                class="form-control form-control-lg pe-5"
+                placeholder="Enter password"
+                required
+                autocomplete="current-password"
+                (input)="checkPasswordStrength($event.target.value)"
+            />
+            <button type="button"
+                class="btn btn-outline-secondary position-absolute top-50 end-0 translate-middle-y mt-3"
+                style="z-index:2;"
+                (click)="toggleShowPassword()">
+                <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+            </button>
+            <div *ngIf="passwordStrength" class="mt-2">
+                <small [ngClass]="{
+                    'text-danger': passwordStrength === 'Weak',
+                    'text-warning': passwordStrength === 'Medium',
+                    'text-success': passwordStrength === 'Strong'
+                }">
+                    Strength: {{ passwordStrength }}
+                </small>
+            </div>
+            <div *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.invalid" class="mt-1">
+                <small class="text-danger" *ngIf="signupForm.get('password')?.errors?.['required']">Password is required.</small>
+                <small class="text-danger" *ngIf="signupForm.get('password')?.errors?.['minlength']">
+                    Password must be at least {{ signupForm.get('password')?.errors?.['minlength'].requiredLength }} characters.
+                </small>
+            </div>
+        </div>
+        <div class="mb-3 position-relative">
+            <label for="confirmPassword" class="form-label fw-semibold">Confirm Password</label>
+            <input
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                id="confirmPassword"
+                formControlName="confirmPassword"
+                class="form-control form-control-lg pe-5"
+                placeholder="Confirm password"
+                required
+                autocomplete="current-password"
+            />
+            <button type="button"
+                class="btn btn-outline-secondary position-absolute top-50 end-0 translate-middle-y mt-3"
+                style="z-index:2;"
+                (click)="toggleShowConfirmPassword()">
+                <i class="bi" [ngClass]="showConfirmPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+            </button>
+            <div *ngIf="signupForm.hasError('passwordsMismatch') && signupForm.get('confirmPassword')?.touched" class="mt-2">
+                <small class="text-danger">Passwords do not match.</small>
+            </div>
+            <div *ngIf="signupForm.get('confirmPassword')?.touched && signupForm.get('confirmPassword')?.invalid" class="mt-1">
+                <small class="text-danger" *ngIf="signupForm.get('confirmPassword')?.errors?.['required']">Password is required.</small>
+                <small class="text-danger" *ngIf="signupForm.get('confirmPassword')?.errors?.['minlength']">
+                    Password must be at least {{ signupForm.get('confirmPassword')?.errors?.['minlength'].requiredLength }} characters.
+                </small>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="accountType" class="form-label fw-semibold">Account Type</label>
+            <select
+                id="accountType"
+                formControlName="accountType"
+                class="form-select form-select-lg"
+                required
+            >
+                <option value="" disabled selected>Select account type</option>
+                <option value="scholar">Scholar</option>
+                <option value="tutor">Tutor</option>
+            </select>
+            <div *ngIf="signupForm.get('accountType')?.touched && signupForm.get('accountType')?.invalid" class="mt-1">
+                <small class="text-danger" *ngIf="signupForm.get('accountType')?.errors?.['required']">Account type is required.</small>
+            </div>
+        </div>
+        <div *ngIf="signupError" class="alert alert-danger py-2 text-center mb-3">
+            <span *ngIf="signupErrorMessage">{{ signupErrorMessage }}</span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-100 mt-3" [disabled]="signupForm.invalid || loading">
+            <span *ngIf="!loading">Sign Up</span>
+            <span *ngIf="loading">
+                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                Loading...
+            </span>
+        </button>
+        <div class="text-center mt-3">
+            <a href="#" class="text-decoration-none text-secondary small">Forgot password?</a>
+            <br>
+            <span class="small text-secondary">Already have an account?</span>
+            <a routerLink="../login" class="text-decoration-none text-primary small ms-1" role="button">Sign in</a>
+        </div>
+    </form>
+</div>

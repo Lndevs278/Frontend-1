@@ -1,0 +1,112 @@
+<div class="p-2 row">
+    <section class="users col-6">
+        <div *ngIf="showAddUserForm">
+            <h3>Add User</h3>
+            <form (ngSubmit)="addUser()">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" [(ngModel)]="newUser.username" name="username" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" [(ngModel)]="newUser.email" name="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" [(ngModel)]="newUser.password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary text-right">Add User</button>
+            </form>
+        </div>
+
+        <h2>All Users</h2>
+        <p class="mb-0">List of all registered users will be displayed here.</p>
+        <a class="p-0 m-0 mb-4" (click)="showAddUserForm = !showAddUserForm" role="button">
+            @if (showAddUserForm) {
+                Hide form
+             } @else {
+                Add users
+            }
+        </a>
+
+        @if (usersLoading) {
+            <p>Loading users...</p>
+        } @else {
+
+
+            <ul class="p-0">
+                @for (user of users; track user.id) {
+                    <li class="card p-3 m-0 mb-2">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="d-flex align-items-baseline gap-1">
+                                    <h5>{{ user.username }}</h5>
+                                    <span class="align-items-start">
+                                        @if (user.accountType == 'admin') {
+                                            <span class="badge bg-warning text-sm">Admin</span>
+                                         } @else {
+                                            <span class="badge bg-warning text-sm">User</span>
+                                        }
+                                    </span>
+                                </div>
+                                <span>{{ user.email }}</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <div>
+                                    @if (user.status == 1) {
+                                        <span class="badge bg-success">Active</span>
+                                     } @else {
+                                        <span class="badge bg-secondary">Inactive</span>
+                                    }
+                                </div>
+                                <div class="mt-2 mr-2">
+                                    <i class="bi bi-trash col-auto text-danger" role="button"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                } @empty {
+                    <p>No users available.</p>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="users col-6">
+        <h2>All Courses</h2>
+        <p>List of all registered courses will be displayed here.</p>
+
+        @if (coursesLoading) {
+            <p>Loading courses...</p>
+        } @else {
+            <ul class="p-0">
+                @for (course of courses; track course.id) {
+                    <li class="card p-3 m-0 mb-2">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="d-flex align-items-baseline gap-1">
+                                    <h5>{{ course.subjectname }}</h5>
+                                </div>
+                                <span>{{ course.description }}</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <div>
+                                    @if (course.status == 1) {
+                                        <span class="badge bg-success">Active</span>
+                                     } @else {
+                                        <span class="badge bg-secondary">Inactive</span>
+                                    }
+                                </div>
+                                <div class="mt-2 mr-2">
+                                    <i class="bi bi-trash col-auto text-danger" role="button"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                } @empty {
+                    <p>No users available.</p>
+                }
+            </ul>
+        }
+    </section>
+</div>

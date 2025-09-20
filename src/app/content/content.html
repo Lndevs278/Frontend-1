@@ -1,0 +1,7 @@
+@if (userData.user.accountType == 'scholar') {
+    <scholar></scholar>
+} @else if (userData.user.accountType == 'mentor') {
+    <tutor></tutor>
+} @else if (userData.user.accountType == 'admin') {
+    <admin></admin>
+}
